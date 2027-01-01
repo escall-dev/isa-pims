@@ -3,28 +3,33 @@ import { useQueryClient } from '@tanstack/react-query';
 import { AuthGuard } from './features/auth/AuthGuard';
 import { DashboardKpiStrip } from './features/dashboard/DashboardKpiStrip';
 import { IpcrView } from './features/ipcr/IpcrView';
+import { DailyLogsView } from './features/logs/DailyLogsView';
+import { QuickLogDrawer } from './features/logs/QuickLogDrawer';
 import { ProjectsView } from './features/projects/ProjectsView';
 import { RoutingView } from './features/routing/RoutingView';
 import { TimelinesView } from './features/timelines/TimelinesView';
 import { supabase } from './lib/supabase';
 
-type WorkspaceModule = 'projects' | 'timelines' | 'ipcr' | 'routing';
+type WorkspaceModule = 'projects' | 'timelines' | 'ipcr' | 'routing' | 'logs';
 
 const NAV_ITEMS: readonly { id: WorkspaceModule; label: string; description: string }[] = [
   { id: 'projects', label: 'Project Tracker', description: 'Systems & schedules' },
   { id: 'timelines', label: 'Milestone Timeline', description: 'Chronological deliverables' },
   { id: 'ipcr', label: 'IPCR Targets', description: 'Semestral MFO counters' },
   { id: 'routing', label: 'Document Routing', description: 'Memos & signatories' },
+  { id: 'logs', label: 'Daily Logs', description: 'Accomplishments & MOV vault' },
 ] as const;
 
 export function App() {
   const qc = useQueryClient();
   const [activeModule, setActiveModule] = useState<WorkspaceModule>('projects');
+  const [isQuickLogOpen, setIsQuickLogOpen] = useState(false);
 
   async function handleSignOut() {
     if (!supabase) {
       return;
     }
+    setIsQuickLogOpen(false);
     await supabase.auth.signOut();
     qc.clear();
   }
@@ -41,7 +46,7 @@ export function App() {
         return (
           <div className="min-h-screen bg-slate-50 text-slate-900">
             <header className="border-b border-slate-200 bg-white">
-              <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
+              <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
                 <div>
                   <h1 className="text-lg font-bold tracking-tight text-slate-900">
                     ISA-PIMS
@@ -51,8 +56,15 @@ export function App() {
                     System
                   </p>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setIsQuickLogOpen(true)}
+                    className="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-800"
+                  >
+                    + Quick Log
+                  </button>
+                  <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 sm:inline-block">
                     {displayName}
                   </span>
                   <button
@@ -131,8 +143,17 @@ export function App() {
                 {activeModule === 'timelines' ? <TimelinesView /> : null}
                 {activeModule === 'ipcr' ? <IpcrView /> : null}
                 {activeModule === 'routing' ? <RoutingView /> : null}
+                {activeModule === 'logs' ? (
+                  <DailyLogsView userId={session.user.id} />
+                ) : null}
               </main>
             </div>
+
+            <QuickLogDrawer
+              isOpen={isQuickLogOpen}
+              onClose={() => setIsQuickLogOpen(false)}
+              onCreated={() => setActiveModule('logs')}
+            />
           </div>
         );
       }}

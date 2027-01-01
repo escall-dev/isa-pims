@@ -65,8 +65,8 @@ erDiagram
 ## Phase Roadmap
 
 - **Phase 01 (COMPLETED):** Workspace foundation, strict TypeScript, Tailwind CSS, Supabase Auth shell, and initial SQL schema with RLS.
-- **Phase 02 (ACTIVE):** Project tracker, milestone timeline, IPCR target counter, and document routing table.
-- **Phase 03 (PENDING):** Quick-log drawer and private Supabase Storage MOV vault with client-side image compression.
+- **Phase 02 (COMPLETED):** Project tracker, milestone timeline, IPCR target counter, and document routing table.
+- **Phase 03 (ACTIVE):** Quick-log drawer and private Supabase Storage MOV vault with client-side image compression.
 - **Phase 04 (PENDING):** Google Calendar sync via Supabase Edge Function and unified daily agenda.
 - **Phase 05 (PENDING):** Local docxtemplater accomplishment report exporter and JSZip MOV bundler.
 - **Phase 06 (PENDING):** Capacitor 9 Android build and native homescreen widget via capacitor-home-widgets.

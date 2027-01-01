@@ -22,6 +22,19 @@ export const queryKeys = {
     archived: (search: string, page: number, pageSize: number) =>
       [...queryKeys.routing.all, 'archived', search, page, pageSize] as const,
   },
+  logs: {
+    all: ['logs'] as const,
+    list: (filters: {
+      cutoff: string;
+      fromDate: string;
+      toDate: string;
+      projectId: string;
+      ipcrTargetId: string;
+    }) => [...queryKeys.logs.all, 'list', filters] as const,
+  },
+  mov: {
+    signedUrl: (storagePath: string) => ['mov', 'signedUrl', storagePath] as const,
+  },
   dashboard: {
     summary: ['dashboard', 'summary'] as const,
   },
