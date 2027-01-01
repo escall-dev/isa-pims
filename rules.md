@@ -29,7 +29,9 @@
 - Validate all form inputs with Zod.
 
 ## Verification Standards
-- Store every schema change as a numbered SQL file under `supabase/migrations/`.
+- Store every schema change under `supabase/migrations/` using the exact 14-digit Supabase version prefix (`YYYYMMDDHHMMSS_<name>.sql`, e.g. `20270101102125_003_phase03_mov_storage.sql`).
+  - **CRITICAL (Supabase Preview sync):** If you apply a migration via Supabase MCP `apply_migration`, you MUST immediately call `list_migrations` to read the generated remote `version` and name the local file `<version>_<name>.sql` BEFORE committing. Never commit bare `00X_*.sql` filenames.
+  - Run `npm run check:migrations` (also enforced by `.githooks/pre-commit`) before every commit.
 - Run typecheck, lint, tests, and production build after every phase.
 - Report exact, unedited command outputs and exit codes.
 - Never claim verification passed if a command failed or did not run.

@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
+    "check:migrations": "node scripts/check-supabase-migrations.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview"
   },
