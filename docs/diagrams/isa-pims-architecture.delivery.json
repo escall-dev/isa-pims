@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0ae93c8a-94ca-4f9d-9945-9f082c9b5276",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Lenovo\\Desktop\\projects\\isa-pims\\.archify\\architecture-isa-pims\\candidate.json",
+  "output": "C:\\Users\\Lenovo\\Desktop\\projects\\isa-pims\\docs\\diagrams\\isa-pims-architecture.html",
+  "specification": {
+    "sha256": "cb6d67a2892cdf735827ce6aa5a26dba0e9076fb36b3db9c28a8d496dbd30798",
+    "bytes": 3005
+  },
+  "artifact": {
+    "sha256": "7e5998a0a11297b2afdacc073a0a97150d417b08ce831117abc6c58dd8d10d1f",
+    "bytes": 941591
+  }
+}

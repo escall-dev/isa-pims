@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b085dca3-d817-42a0-9354-7508b03b6c8f",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\Lenovo\\Desktop\\projects\\isa-pims\\.archify\\erd-isa-pims\\candidate.json",
+  "output": "C:\\Users\\Lenovo\\Desktop\\projects\\isa-pims\\docs\\diagrams\\isa-pims-schema-erd.html",
+  "specification": {
+    "sha256": "50df2443f1c9cdd1a86db41021e89022ebe7bf4bb28c36d38ec65aecec5fa7f2",
+    "bytes": 7097
+  },
+  "artifact": {
+    "sha256": "eb481a1305cc0c00dc23dd714af3177d863f5ea7251567be8e16aa85700bc91d",
+    "bytes": 983577
+  }
+}
