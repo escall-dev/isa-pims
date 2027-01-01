@@ -28,9 +28,10 @@
 - Keep service role keys and OAuth secrets out of client bundles and Git.
 - Validate all form inputs with Zod.
 
-## UI & Mobile Standards
-- **Color System:** Monochrome base (`#FFFFFF` cards, `#F4F4F5` background, `#09090B` primary text and active pills, `#71717A` muted text, `#E4E4E7` borders) with a restrained OPDS DILG blue accent (`#002366` primary navy, `#1D4ED8` interactive highlights and indicator dots, `#EFF6FF` soft tint for synced calendar blocks). Avoid loud purples or multi-color pastel schemes.
-- **Mobile Navigation:** Fixed floating bottom navigation bar on viewports below `768px` with five slots maximum, a prominent center `+` button opening the Quick Log drawer, `44px` minimum tap targets, and `env(safe-area-inset-bottom)` clearance.
+## UI & PWA Standards
+- **Color System:** Monochrome base (`#FFFFFF` cards, `#F4F4F5` background, `#09090B` primary ink and active pills, `#71717A` muted ink, `#E4E4E7` borders) accented with OPDS DILG blue (`#002366` primary navy, `#1D4ED8` active highlights and indicator dots, `#EFF6FF` soft tint for calendar blocks). Avoid loud purples or multi-color pastel schemes.
+- **Mobile Navigation:** Fixed floating bottom navigation bar on viewports below `768px` with five slots maximum, a center solid `#09090B` `+` button opening the Quick Log drawer, `44px` minimum tap targets, and `env(safe-area-inset-bottom)` clearance.
+- **Standalone Calendar:** Keep all schedule data inside Supabase `public.calendar_blocks` with zero Google OAuth or external calendar dependencies.
 
 ## Verification Standards
 - Store every schema change under `supabase/migrations/` using the exact 14-digit Supabase version prefix (`YYYYMMDDHHMMSS_<name>.sql`, e.g. `20270101102125_003_phase03_mov_storage.sql`).

@@ -2,7 +2,7 @@
 
 - **Project Name:** ISA-PIMS (Information System Analyst - Personal Information Management System)
 - **Package Slug:** `isa-pims`
-- **Project Scope:** Single-user personal workspace for an ISA III at OPDS DILG covering projects, timelines, IPCR tracking, document routing, daily logs, MOV storage, Google Calendar alignment, local Word accomplishment report automation, and an Android homescreen widget.
+- **Project Scope:** Single-user personal workspace for an ISA III at OPDS DILG covering projects, timelines, IPCR tracking, document routing, daily logs, MOV storage, standalone built-in calendar and PWA widgets, local Word accomplishment report automation, and an Android homescreen widget.
 
 ---
 
@@ -67,7 +67,7 @@ erDiagram
 - **Phase 01 (COMPLETED):** Workspace foundation, strict TypeScript, Tailwind CSS, Supabase Auth shell, and initial SQL schema with RLS.
 - **Phase 02 (COMPLETED):** Project tracker, milestone timeline, IPCR target counter, and document routing table.
 - **Phase 03 (COMPLETED):** Quick-log drawer and private Supabase Storage MOV vault with client-side image compression.
-- **Phase 04 (ACTIVE):** Monochrome + OPDS DILG blue theme alignment and 5-slot floating mobile bottom navigation (Unified Schedule & Google Calendar sync removed per owner request).
+- **Phase 04A (ACTIVE):** Standalone built-in calendar and schedule, monochrome + OPDS DILG blue theme, 5-slot floating mobile bottom bar, installable PWA shell, and calendar widget snapshot layer.
 - **Phase 05 (PENDING):** Local docxtemplater accomplishment report exporter and JSZip MOV bundler.
 - **Phase 06 (PENDING):** Capacitor 9 Android build and native homescreen widget via capacitor-home-widgets.
 - **Phase 07 (PENDING):** Security audit, JSON backup export, code splitting, Vercel deploy, and signed release APK.

@@ -7,16 +7,28 @@ import { DailyLogsView } from './features/logs/DailyLogsView';
 import { QuickLogDrawer } from './features/logs/QuickLogDrawer';
 import { ProjectsView } from './features/projects/ProjectsView';
 import { RoutingView } from './features/routing/RoutingView';
+import {
+  DashboardCalendarWidget,
+  ScheduleView,
+  StandaloneCalendarWidget,
+} from './features/schedule/ScheduleView';
 import { TimelinesView } from './features/timelines/TimelinesView';
 import { supabase } from './lib/supabase';
 
-type WorkspaceModule = 'projects' | 'timelines' | 'ipcr' | 'routing' | 'logs';
+type WorkspaceModule =
+  | 'schedule'
+  | 'projects'
+  | 'timelines'
+  | 'ipcr'
+  | 'routing'
+  | 'logs';
 
 const DESKTOP_NAV_ITEMS: readonly {
   id: WorkspaceModule;
   label: string;
   description: string;
 }[] = [
+  { id: 'schedule', label: 'Schedule', description: 'Built-in calendar & agenda' },
   { id: 'projects', label: 'Project Tracker', description: 'Systems & schedules' },
   { id: 'timelines', label: 'Milestone Timeline', description: 'Chronological deliverables' },
   { id: 'ipcr', label: 'IPCR Targets', description: 'Semestral MFO counters' },
@@ -29,14 +41,51 @@ const MORE_DRAWER_MODULES: readonly {
   label: string;
   description: string;
 }[] = [
+  { id: 'logs', label: 'Daily Logs', description: 'Accomplishments & MOV vault' },
   { id: 'timelines', label: 'Milestone Timeline', description: 'Project deliverables' },
   { id: 'ipcr', label: 'IPCR Targets', description: 'Semestral MFO counters' },
 ] as const;
 
+function getInitialUrlState(): {
+  isWidgetView: boolean;
+  initialTab: WorkspaceModule;
+  openQuickLog: boolean;
+} {
+  if (typeof window === 'undefined') {
+    return { isWidgetView: false, initialTab: 'schedule', openQuickLog: false };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const view = params.get('view');
+  const tab = params.get('tab');
+  const action = params.get('action');
+
+  const validTabs: readonly WorkspaceModule[] = [
+    'schedule',
+    'projects',
+    'timelines',
+    'ipcr',
+    'routing',
+    'logs',
+  ];
+  const initialTab =
+    tab && validTabs.includes(tab as WorkspaceModule)
+      ? (tab as WorkspaceModule)
+      : 'schedule';
+
+  return {
+    isWidgetView: view === 'widget',
+    initialTab,
+    openQuickLog: action === 'quick-log',
+  };
+}
+
 export function App() {
   const qc = useQueryClient();
-  const [activeModule, setActiveModule] = useState<WorkspaceModule>('projects');
-  const [isQuickLogOpen, setIsQuickLogOpen] = useState(false);
+  const initial = getInitialUrlState();
+  const [activeModule, setActiveModule] = useState<WorkspaceModule>(
+    initial.initialTab,
+  );
+  const [isQuickLogOpen, setIsQuickLogOpen] = useState(initial.openQuickLog);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
   async function handleSignOut() {
@@ -49,7 +98,14 @@ export function App() {
     qc.clear();
   }
 
-  const isMoreActive = activeModule === 'timelines' || activeModule === 'ipcr';
+  if (initial.isWidgetView) {
+    return <AuthGuard>{() => <StandaloneCalendarWidget />}</AuthGuard>;
+  }
+
+  const isMoreActive =
+    activeModule === 'logs' ||
+    activeModule === 'timelines' ||
+    activeModule === 'ipcr';
 
   return (
     <AuthGuard>
@@ -141,6 +197,13 @@ export function App() {
               <main className="min-w-0 flex-1 space-y-5">
                 <DashboardKpiStrip />
 
+                {activeModule !== 'schedule' ? (
+                  <DashboardCalendarWidget
+                    onOpenFullSchedule={() => setActiveModule('schedule')}
+                  />
+                ) : null}
+
+                {activeModule === 'schedule' ? <ScheduleView /> : null}
                 {activeModule === 'projects' ? <ProjectsView /> : null}
                 {activeModule === 'timelines' ? <TimelinesView /> : null}
                 {activeModule === 'ipcr' ? <IpcrView /> : null}
@@ -176,16 +239,16 @@ export function App() {
                 type="button"
                 onClick={() => {
                   setIsMoreOpen(false);
-                  setActiveModule('logs');
+                  setActiveModule('schedule');
                 }}
                 className={`flex min-h-[44px] min-w-[56px] flex-col items-center justify-center rounded-xl px-2 text-[11px] font-semibold ${
-                  activeModule === 'logs' ? 'text-[#1D4ED8]' : 'text-[#71717A]'
+                  activeModule === 'schedule' ? 'text-[#1D4ED8]' : 'text-[#71717A]'
                 }`}
               >
                 <span aria-hidden="true" className="text-base leading-none">
-                  ✎
+                  ◷
                 </span>
-                <span className="mt-0.5">Logs</span>
+                <span className="mt-0.5">Schedule</span>
               </button>
 
               <button

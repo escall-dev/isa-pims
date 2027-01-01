@@ -5,6 +5,7 @@ import {
   isMilestoneUpcoming,
 } from '../../lib/dateUtils';
 import { supabase } from '../../lib/supabase';
+import { saveWidgetSnapshot } from '../../lib/widgetSnapshot';
 import { calculateOverallIpcrCompletionPct } from '../ipcr/ipcrSchema';
 
 export interface DashboardSummary {
@@ -22,12 +23,21 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
     throw new Error('Supabase client is not configured.');
   }
 
-  const [projectsRes, milestonesRes, ipcrRes, routingRes] = await Promise.all([
-    supabase.from('projects').select('id, status'),
-    supabase.from('project_milestones').select('id, due_date, status'),
-    supabase.from('ipcr_targets').select('id, target_count, current_count'),
-    supabase.from('document_routing').select('id, due_date, status'),
-  ]);
+  const nowIso = new Date().toISOString();
+
+  const [projectsRes, milestonesRes, ipcrRes, routingRes, blocksRes] =
+    await Promise.all([
+      supabase.from('projects').select('id, status'),
+      supabase.from('project_milestones').select('id, due_date, status'),
+      supabase.from('ipcr_targets').select('id, target_count, current_count'),
+      supabase.from('document_routing').select('id, due_date, status'),
+      supabase
+        .from('calendar_blocks')
+        .select('id, title, start_time, end_time, projects(system_code)')
+        .gte('end_time', nowIso)
+        .order('start_time', { ascending: true })
+        .limit(10),
+    ]);
 
   if (projectsRes.error) {
     throw new Error(projectsRes.error.message);
@@ -41,6 +51,9 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
   if (routingRes.error) {
     throw new Error(routingRes.error.message);
   }
+  if (blocksRes.error) {
+    throw new Error(blocksRes.error.message);
+  }
 
   const todayIso = getTodayIsoDate();
 
@@ -50,7 +63,11 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
 
   let upcomingMilestonesCount = 0;
   let overdueMilestonesCount = 0;
+  let pendingMilestoneCount = 0;
   for (const milestone of milestonesRes.data) {
+    if (milestone.status !== 'completed') {
+      pendingMilestoneCount += 1;
+    }
     if (isMilestoneOverdue(milestone.due_date, milestone.status, todayIso)) {
       overdueMilestonesCount += 1;
     } else if (
@@ -72,6 +89,20 @@ export async function fetchDashboardSummary(): Promise<DashboardSummary> {
       overdueDocumentsCount += 1;
     }
   }
+
+  saveWidgetSnapshot({
+    todayDate: todayIso,
+    nowIso,
+    blocks: blocksRes.data.map((block) => ({
+      id: block.id,
+      title: block.title,
+      start_time: block.start_time,
+      end_time: block.end_time,
+      project_code: block.projects?.system_code ?? null,
+    })),
+    overdueRoutingCount: overdueDocumentsCount,
+    pendingMilestoneCount,
+  });
 
   return {
     activeProjectsCount,
