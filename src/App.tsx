@@ -26,7 +26,10 @@ export function App() {
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-xs font-medium text-slate-600">
-                  {session.user.email ?? 'Authenticated User'}
+                  {typeof session.user.user_metadata?.username === 'string' &&
+                  session.user.user_metadata.username.length > 0
+                    ? session.user.user_metadata.username
+                    : (session.user.email ?? 'Authenticated User')}
                 </span>
                 <button
                   type="button"

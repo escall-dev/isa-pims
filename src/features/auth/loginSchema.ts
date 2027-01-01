@@ -1,11 +1,16 @@
 import { z } from 'zod';
 
 export const loginSchema = z.object({
-  email: z
+  username: z
     .string()
     .trim()
-    .min(1, 'Email address is required.')
-    .email('Enter a valid email address.'),
+    .min(1, 'Username is required.')
+    .min(3, 'Username must be at least 3 characters.')
+    .max(32, 'Username must be at most 32 characters.')
+    .regex(
+      /^[a-zA-Z0-9._-]+$/,
+      'Username may only contain letters, numbers, dots, underscores, and hyphens.',
+    ),
   password: z
     .string()
     .min(6, 'Password must be at least 6 characters.'),
@@ -14,7 +19,7 @@ export const loginSchema = z.object({
 export type LoginFormInput = z.infer<typeof loginSchema>;
 
 export interface LoginFieldErrors {
-  email?: string;
+  username?: string;
   password?: string;
 }
 
@@ -44,8 +49,8 @@ export function validateLoginInput(input: LoginFormInput): LoginValidationResult
   const errors: LoginFieldErrors = {};
   for (const issue of parsed.error.issues) {
     const field = issue.path[0];
-    if (field === 'email' && !errors.email) {
-      errors.email = issue.message;
+    if (field === 'username' && !errors.username) {
+      errors.username = issue.message;
     } else if (field === 'password' && !errors.password) {
       errors.password = issue.message;
     }

@@ -40,7 +40,28 @@ export type DocumentRoutingStatus =
 
 export type CalendarSourceType = 'google_calendar' | 'manual' | 'milestone';
 
-export interface Project {
+export type UserProfile = {
+  id: string;
+  username: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type UserProfileInsert = {
+  id: string;
+  username: string;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type UserProfileUpdate = {
+  id?: string;
+  username?: string;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type Project = {
   id: string;
   user_id: string;
   title: string;
@@ -51,9 +72,9 @@ export interface Project {
   target_end_date: string | null;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface ProjectInsert {
+export type ProjectInsert = {
   id?: string;
   user_id?: string;
   title: string;
@@ -64,19 +85,22 @@ export interface ProjectInsert {
   target_end_date?: string | null;
   created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface ProjectUpdate {
+export type ProjectUpdate = {
+  id?: string;
+  user_id?: string;
   title?: string;
   system_code?: string;
   status?: ProjectStatus;
   priority?: ProjectPriority;
   start_date?: string | null;
   target_end_date?: string | null;
+  created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface ProjectMilestone {
+export type ProjectMilestone = {
   id: string;
   user_id: string;
   project_id: string;
@@ -87,9 +111,9 @@ export interface ProjectMilestone {
   status: MilestoneStatus;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface ProjectMilestoneInsert {
+export type ProjectMilestoneInsert = {
   id?: string;
   user_id?: string;
   project_id: string;
@@ -100,19 +124,22 @@ export interface ProjectMilestoneInsert {
   status?: MilestoneStatus;
   created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface ProjectMilestoneUpdate {
+export type ProjectMilestoneUpdate = {
+  id?: string;
+  user_id?: string;
   project_id?: string;
   title?: string;
   milestone_type?: MilestoneType;
   due_date?: string | null;
   completed_at?: string | null;
   status?: MilestoneStatus;
+  created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface IpcrTarget {
+export type IpcrTarget = {
   id: string;
   user_id: string;
   semester_label: string;
@@ -122,9 +149,9 @@ export interface IpcrTarget {
   current_count: number;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface IpcrTargetInsert {
+export type IpcrTargetInsert = {
   id?: string;
   user_id?: string;
   semester_label: string;
@@ -134,18 +161,21 @@ export interface IpcrTargetInsert {
   current_count?: number;
   created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface IpcrTargetUpdate {
+export type IpcrTargetUpdate = {
+  id?: string;
+  user_id?: string;
   semester_label?: string;
   mfo_category?: string;
   target_description?: string;
   target_count?: number;
   current_count?: number;
+  created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface DailyLog {
+export type DailyLog = {
   id: string;
   user_id: string;
   project_id: string | null;
@@ -156,9 +186,9 @@ export interface DailyLog {
   cutoff_period: CutoffPeriod;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface DailyLogInsert {
+export type DailyLogInsert = {
   id?: string;
   user_id?: string;
   project_id?: string | null;
@@ -169,19 +199,22 @@ export interface DailyLogInsert {
   cutoff_period: CutoffPeriod;
   created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface DailyLogUpdate {
+export type DailyLogUpdate = {
+  id?: string;
+  user_id?: string;
   project_id?: string | null;
   ipcr_target_id?: string | null;
   log_date?: string;
   raw_note?: string;
   formal_output?: string | null;
   cutoff_period?: CutoffPeriod;
+  created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface MovFile {
+export type MovFile = {
   id: string;
   user_id: string;
   daily_log_id: string;
@@ -190,9 +223,9 @@ export interface MovFile {
   mime_type: string;
   file_size_bytes: number;
   created_at: string;
-}
+};
 
-export interface MovFileInsert {
+export type MovFileInsert = {
   id?: string;
   user_id?: string;
   daily_log_id: string;
@@ -201,13 +234,20 @@ export interface MovFileInsert {
   mime_type: string;
   file_size_bytes: number;
   created_at?: string;
-}
+};
 
-export interface MovFileUpdate {
+export type MovFileUpdate = {
+  id?: string;
+  user_id?: string;
+  daily_log_id?: string;
+  storage_path?: string;
   file_name?: string;
-}
+  mime_type?: string;
+  file_size_bytes?: number;
+  created_at?: string;
+};
 
-export interface DocumentRouting {
+export type DocumentRouting = {
   id: string;
   user_id: string;
   control_number: string;
@@ -220,9 +260,9 @@ export interface DocumentRouting {
   remarks: string | null;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface DocumentRoutingInsert {
+export type DocumentRoutingInsert = {
   id?: string;
   user_id?: string;
   control_number: string;
@@ -235,9 +275,11 @@ export interface DocumentRoutingInsert {
   remarks?: string | null;
   created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface DocumentRoutingUpdate {
+export type DocumentRoutingUpdate = {
+  id?: string;
+  user_id?: string;
   control_number?: string;
   subject?: string;
   document_type?: DocumentType;
@@ -246,10 +288,11 @@ export interface DocumentRoutingUpdate {
   pending_signatory?: string | null;
   status?: DocumentRoutingStatus;
   remarks?: string | null;
+  created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface CalendarBlock {
+export type CalendarBlock = {
   id: string;
   user_id: string;
   external_event_id: string | null;
@@ -261,9 +304,9 @@ export interface CalendarBlock {
   synced_at: string | null;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface CalendarBlockInsert {
+export type CalendarBlockInsert = {
   id?: string;
   user_id?: string;
   external_event_id?: string | null;
@@ -275,9 +318,11 @@ export interface CalendarBlockInsert {
   synced_at?: string | null;
   created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface CalendarBlockUpdate {
+export type CalendarBlockUpdate = {
+  id?: string;
+  user_id?: string;
   external_event_id?: string | null;
   title?: string;
   start_time?: string;
@@ -285,58 +330,128 @@ export interface CalendarBlockUpdate {
   source_type?: CalendarSourceType;
   project_id?: string | null;
   synced_at?: string | null;
+  created_at?: string;
   updated_at?: string;
-}
+};
 
-export interface Database {
+export type Database = {
+  __InternalSupabase: {
+    PostgrestVersion: '17.2';
+  };
   public: {
     Tables: {
+      user_profiles: {
+        Row: UserProfile;
+        ComputedFields: never;
+        Insert: UserProfileInsert;
+        Update: UserProfileUpdate;
+        Relationships: [];
+      };
       projects: {
         Row: Project;
+        ComputedFields: never;
         Insert: ProjectInsert;
         Update: ProjectUpdate;
         Relationships: [];
       };
       project_milestones: {
         Row: ProjectMilestone;
+        ComputedFields: never;
         Insert: ProjectMilestoneInsert;
         Update: ProjectMilestoneUpdate;
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'project_milestones_project_id_fkey';
+            columns: ['project_id'];
+            isOneToOne: false;
+            referencedRelation: 'projects';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       ipcr_targets: {
         Row: IpcrTarget;
+        ComputedFields: never;
         Insert: IpcrTargetInsert;
         Update: IpcrTargetUpdate;
         Relationships: [];
       };
       daily_logs: {
         Row: DailyLog;
+        ComputedFields: never;
         Insert: DailyLogInsert;
         Update: DailyLogUpdate;
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'daily_logs_ipcr_target_id_fkey';
+            columns: ['ipcr_target_id'];
+            isOneToOne: false;
+            referencedRelation: 'ipcr_targets';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'daily_logs_project_id_fkey';
+            columns: ['project_id'];
+            isOneToOne: false;
+            referencedRelation: 'projects';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       mov_files: {
         Row: MovFile;
+        ComputedFields: never;
         Insert: MovFileInsert;
         Update: MovFileUpdate;
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'mov_files_daily_log_id_fkey';
+            columns: ['daily_log_id'];
+            isOneToOne: false;
+            referencedRelation: 'daily_logs';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       document_routing: {
         Row: DocumentRouting;
+        ComputedFields: never;
         Insert: DocumentRoutingInsert;
         Update: DocumentRoutingUpdate;
         Relationships: [];
       };
       calendar_blocks: {
         Row: CalendarBlock;
+        ComputedFields: never;
         Insert: CalendarBlockInsert;
         Update: CalendarBlockUpdate;
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'calendar_blocks_project_id_fkey';
+            columns: ['project_id'];
+            isOneToOne: false;
+            referencedRelation: 'projects';
+            referencedColumns: ['id'];
+          },
+        ];
       };
     };
-    Views: Record<string, never>;
-    Functions: Record<string, never>;
-    Enums: Record<string, never>;
-    CompositeTypes: Record<string, never>;
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      resolve_login_email: {
+        Args: {
+          p_username: string;
+        };
+        Returns: string | null;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
-}
+};

@@ -6,7 +6,7 @@ import {
 } from './loginSchema';
 
 export function LoginForm() {
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<LoginFieldErrors>({});
   const [authError, setAuthError] = useState<string | null>(null);
@@ -16,7 +16,7 @@ export function LoginForm() {
     event.preventDefault();
     setAuthError(null);
 
-    const validation = validateLoginInput({ email, password });
+    const validation = validateLoginInput({ username, password });
     if (!validation.success) {
       setFieldErrors(validation.errors);
       return;
@@ -34,13 +34,23 @@ export function LoginForm() {
 
     setIsSubmitting(true);
     try {
+      const { data: resolvedEmail, error: lookupError } = await supabase.rpc(
+        'resolve_login_email',
+        { p_username: validation.data.username },
+      );
+
+      if (lookupError || !resolvedEmail) {
+        setAuthError('Invalid username or password.');
+        return;
+      }
+
       const { error } = await supabase.auth.signInWithPassword({
-        email: validation.data.email,
+        email: resolvedEmail,
         password: validation.data.password,
       });
 
       if (error) {
-        setAuthError(error.message);
+        setAuthError('Invalid username or password.');
       }
     } finally {
       setIsSubmitting(false);
@@ -86,26 +96,28 @@ export function LoginForm() {
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
             <label
-              htmlFor="email"
+              htmlFor="username"
               className="block text-sm font-medium text-slate-700"
             >
-              Email Address
+              Username
             </label>
             <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              aria-invalid={Boolean(fieldErrors.email)}
-              aria-describedby={fieldErrors.email ? 'email-error' : undefined}
-              placeholder="isa3@dilg.gov.ph"
+              id="username"
+              name="username"
+              type="text"
+              autoComplete="username"
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+              aria-invalid={Boolean(fieldErrors.username)}
+              aria-describedby={
+                fieldErrors.username ? 'username-error' : undefined
+              }
+              placeholder="Enter your username"
               className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none"
             />
-            {fieldErrors.email ? (
-              <p id="email-error" className="mt-1 text-xs text-red-600">
-                {fieldErrors.email}
+            {fieldErrors.username ? (
+              <p id="username-error" className="mt-1 text-xs text-red-600">
+                {fieldErrors.username}
               </p>
             ) : null}
           </div>
