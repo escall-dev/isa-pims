@@ -13,7 +13,7 @@ export function DashboardKpiStrip() {
     return (
       <div
         role="alert"
-        className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800"
+        className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800"
       >
         {getErrorMessage(summaryQuery.error, 'Failed to load KPI summary.')}
       </div>
@@ -26,22 +26,22 @@ export function DashboardKpiStrip() {
   return (
     <section
       aria-label="Workspace KPI Summary"
-      className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
     >
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-        <p className="text-xs font-medium text-slate-500">Active Projects</p>
-        <p className="mt-1.5 text-2xl font-bold text-slate-900">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs">
+        <p className="text-xs font-medium text-[#71717A]">Active Projects</p>
+        <p className="mt-1.5 text-2xl font-bold text-[#09090B]">
           {loading ? '—' : data?.activeProjectsCount ?? 0}
         </p>
-        <p className="mt-1 text-xs text-slate-500">Currently in active status</p>
+        <p className="mt-1 text-xs text-[#71717A]">Currently in active status</p>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-        <p className="text-xs font-medium text-slate-500">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs">
+        <p className="text-xs font-medium text-[#71717A]">
           Milestones (14d / Overdue)
         </p>
         <div className="mt-1.5 flex items-baseline gap-2">
-          <p className="text-2xl font-bold text-slate-900">
+          <p className="text-2xl font-bold text-[#09090B]">
             {loading
               ? '—'
               : (data?.upcomingMilestonesCount ?? 0) +
@@ -53,29 +53,33 @@ export function DashboardKpiStrip() {
             </span>
           ) : null}
         </div>
-        <p className="mt-1 text-xs text-slate-500">
-          {loading ? 'Loading...' : `${data?.upcomingMilestonesCount ?? 0} upcoming in 14 days`}
+        <p className="mt-1 text-xs text-[#71717A]">
+          {loading
+            ? 'Loading...'
+            : `${data?.upcomingMilestonesCount ?? 0} upcoming in 14 days`}
         </p>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-        <p className="text-xs font-medium text-slate-500">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs">
+        <p className="text-xs font-medium text-[#71717A]">
           Overall IPCR Completion
         </p>
-        <p className="mt-1.5 text-2xl font-bold text-slate-900">
+        <p className="mt-1.5 text-2xl font-bold text-[#002366]">
           {loading ? '—' : `${data?.ipcrCompletionPct ?? 0}%`}
         </p>
-        <p className="mt-1 text-xs text-slate-500">
-          {loading ? 'Loading...' : `Across ${data?.ipcrTargetsCount ?? 0} registered targets`}
+        <p className="mt-1 text-xs text-[#71717A]">
+          {loading
+            ? 'Loading...'
+            : `Across ${data?.ipcrTargetsCount ?? 0} registered targets`}
         </p>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-        <p className="text-xs font-medium text-slate-500">
+      <div className="rounded-2xl border border-[#E4E4E7] bg-[#FFFFFF] p-4 shadow-xs">
+        <p className="text-xs font-medium text-[#71717A]">
           Routing Queue (Pending / Overdue)
         </p>
         <div className="mt-1.5 flex items-baseline gap-2">
-          <p className="text-2xl font-bold text-slate-900">
+          <p className="text-2xl font-bold text-[#09090B]">
             {loading ? '—' : data?.pendingDocumentsCount ?? 0}
           </p>
           {!loading && (data?.overdueDocumentsCount ?? 0) > 0 ? (
@@ -84,7 +88,7 @@ export function DashboardKpiStrip() {
             </span>
           ) : null}
         </div>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-[#71717A]">
           Documents awaiting action or release
         </p>
       </div>

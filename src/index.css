@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+:root {
+  --isa-bg: #f4f4f5;
+  --isa-card: #ffffff;
+  --isa-ink: #09090b;
+  --isa-muted: #71717a;
+  --isa-border: #e4e4e7;
+  --isa-navy: #002366;
+  --isa-blue: #1d4ed8;
+  --isa-blue-tint: #eff6ff;
+}
+
+html,
+body {
+  background-color: var(--isa-bg);
+  color: var(--isa-ink);
+  overflow-x: clip;
+}
+
+.pb-mobile-nav {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
+.bottom-safe-bar {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}

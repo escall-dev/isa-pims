@@ -35,6 +35,12 @@ export const queryKeys = {
   mov: {
     signedUrl: (storagePath: string) => ['mov', 'signedUrl', storagePath] as const,
   },
+  schedule: {
+    all: ['schedule'] as const,
+    blocks: (rangeStart: string, rangeEnd: string) =>
+      [...queryKeys.schedule.all, 'blocks', rangeStart, rangeEnd] as const,
+    syncStatus: () => [...queryKeys.schedule.all, 'syncStatus'] as const,
+  },
   dashboard: {
     summary: ['dashboard', 'summary'] as const,
   },
